@@ -1,0 +1,61 @@
+spring:
+  application:
+    name: messaging-benchmark
+
+  # RabbitMQ Configuration
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: admin
+    password: admin
+    stream:
+      name: benchmark-stream
+      host: localhost
+      port: 5552
+
+  # Kafka Configuration  
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      acks: 1
+      batch-size: 16384
+      linger-ms: 10
+      compression-type: lz4
+    consumer:
+      group-id: benchmark-group
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      auto-offset-reset: earliest
+      max-poll-records: 500
+
+# Benchmark Configuration
+benchmark:
+  message-count: 100000
+  batch-size: 1000
+  thread-count: 10
+  warmup-messages: 10000
+
+
+# Redpanda Configuration (uses Kafka client)
+redpanda:
+  bootstrap-servers: localhost:19094
+  topic: benchmark-topic-redpanda
+
+# Actuator for metrics
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,prometheus
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+
+logging:
+  level:
+    com.benchmark: INFO
+    org.springframework.kafka: WARN
+    org.springframework.amqp: WARN
