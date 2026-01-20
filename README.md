@@ -68,25 +68,36 @@ Redpanda             |   121.976,86/s |        5.388 μs |     4.860 μs |    13
 ##  Project Structure
 
 ```
-messaging-benchmark/
+redpanda-rabbitmq-kafka-streams-benchmark/
+├── .idea/                                      # IntelliJ IDEA project files
 ├── src/
 │   ├── main/
 │   │   ├── java/com/benchmark/
-│   │   │   ├── MessagingBenchmarkApplication.java
 │   │   │   ├── config/
-│   │   │   │   ├── RabbitMQConfig.java
-│   │   │   │   ├── KafkaConfig.java
-│   │   │   │   └── RedpandaConfig.java
-│   │   │   ├── producer/
-│   │   │   ├── consumer/
-│   │   │   └── runner/
+│   │   │   │   ├── KafkaConfig.java           # Kafka configuration
+│   │   │   │   ├── RabbitMQConfig.java        # RabbitMQ Streams setup
+│   │   │   │   └── RedpandaConfig.java        # Redpanda configuration
+│   │   │   ├── model/
+│   │   │   │   └── BenchmarkResult.java       # Results data structure
+│   │   │   ├── provider/
+│   │   │   │   ├── impl/
+│   │   │   │   │   ├── KafkaMessageProvider.java      # Kafka implementation
+│   │   │   │   │   ├── RabbitMQMessageProvider.java   # RabbitMQ implementation
+│   │   │   │   │   └── RedpandaMessageProvider.java   # Redpanda implementation
+│   │   │   │   └── MessageProvider.java       # Provider interface
+│   │   │   ├── runner/
+│   │   │   │   └── BenchmarkRunner.java       # Benchmark orchestrator
+│   │   │   ├── service/
+│   │   │   │   └── BenchmarkService.java      # Core benchmark logic
+│   │   │   └── MessagingBenchmarkApplication.java  # Spring Boot main
 │   │   └── resources/
-│   │       ├── application.properties
-│   │       └── application.yml
-├── docker-compose.yml
-├── Dockerfile
-├── pom.xml
-└── README.md
+│   │       └── application.yml                # Configuration properties
+│   └── test/                                  # Test classes
+├── target/                                    # Maven build output
+├── .gitignore                                 # Git ignore rules
+├── docker-compose.yml                         # All services orchestration
+├── pom.xml                                   # Maven dependencies
+└── README.md                                 # Documentation
 ```
 
 ---
