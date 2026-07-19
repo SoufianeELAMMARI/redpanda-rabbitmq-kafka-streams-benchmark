@@ -244,9 +244,3 @@ MIT License - feel free to use in your projects
 - Open source community
 
 ---
-
-##  Star This Project
-
-If this benchmark helped you choose the right messaging system, give it a star!
-
-**Happy Benchmarking!** 
